@@ -1,0 +1,30 @@
+@model Booking
+@{
+    ViewData["Title"] = "Booking Confirmed";
+}
+
+<div class="container py-5">
+    <div class="card p-5 mx-auto" style="max-width:700px;">
+        <div class="text-center mb-4">
+            <i class="bi bi-check-circle-fill text-success display-3"></i>
+            <h1 class="mt-3">Booking Confirmed!</h1>
+            <p class="text-secondary">Booking Reference #@Model.Id</p>
+        </div>
+
+        <table class="table">
+            <tr><td class="text-secondary">Vehicle</td><td>@Model.VehicleName</td></tr>
+            <tr><td class="text-secondary">Pick-up</td><td>@Model.PickUpLocation on @Model.PickUpDate.ToString("dd/MM/yyyy") at @Model.PickUpTime</td></tr>
+            <tr><td class="text-secondary">Drop-off</td><td>@Model.DropOffLocation on @Model.DropOffDate.ToString("dd/MM/yyyy") at @Model.DropOffTime</td></tr>
+            <tr><td class="text-secondary">Duration</td><td>@Model.Days day(s)</td></tr>
+            <tr><td class="text-secondary">Insurance</td><td>@Model.InsuranceType ($@Model.InsurancePrice)</td></tr>
+            <tr><td class="text-secondary">Chauffeur</td><td>@(Model.HasChauffeur ? $"Yes (${Model.ChauffeurPrice})" : "No")</td></tr>
+            <tr><td class="text-secondary">Discount</td><td>-$@Model.DiscountAmount</td></tr>
+            <tr><td class="text-secondary fw-bold">Total Price</td><td class="fw-bold text-warning">$@Model.TotalPrice</td></tr>
+            <tr><td class="text-secondary">Payment Method</td><td>@Model.PaymentMethod (@Model.PaymentStatus)</td></tr>
+            <tr><td class="text-secondary">Loyalty Points Earned</td><td>@Model.LoyaltyPointsEarned pts</td></tr>
+            <tr><td class="text-secondary">Status</td><td><span class="badge bg-warning text-dark">@Model.Status</span></td></tr>
+        </table>
+
+        <a class="btn btn-warning text-dark" asp-controller="Home" asp-action="Index">Back to Home</a>
+    </div>
+</div>

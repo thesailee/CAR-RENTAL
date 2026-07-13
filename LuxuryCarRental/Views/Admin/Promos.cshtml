@@ -1,0 +1,35 @@
+@model List<PromoCode>
+@{
+    ViewData["Title"] = "Promo Codes";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Promo Codes</h1>
+    <a class="btn btn-warning text-dark" asp-controller="Admin" asp-action="PromoCreate">+ Add Promo Code</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Expiry</th><th>Uses</th><th>Min Order</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@p.Code</td>
+                    <td>@p.DiscountType</td>
+                    <td>@(p.DiscountType == "percentage" ? $"{p.DiscountValue}%" : $"${p.DiscountValue}")</td>
+                    <td>@p.ExpiryDate.ToString("dd/MM/yyyy")</td>
+                    <td>@p.UsedCount / @p.MaxUses</td>
+                    <td>$@p.MinOrderAmount</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-light" asp-controller="Admin" asp-action="PromoEdit" asp-route-id="@p.Id">Edit</a>
+                        <form asp-controller="Admin" asp-action="PromoDelete" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this promo code?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

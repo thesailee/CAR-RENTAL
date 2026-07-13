@@ -1,0 +1,181 @@
+@model BookingCreateViewModel
+@{
+    ViewData["Title"] = "Book a Vehicle";
+}
+
+<div class="container py-5">
+    <h1 class="mb-4">Book Your Vehicle</h1>
+
+    <div class="row g-5">
+        <div class="col-md-7">
+            <form asp-controller="Booking" asp-action="Create" method="post" id="bookingForm">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Vehicle</label>
+                    <select name="VehicleId" id="VehicleId" class="form-select">
+                        @foreach (var v in Model.AvailableVehicles)
+                        {
+                            <option value="@v.Id" data-price="@v.PricePerDay" selected="@(v.Id == Model.VehicleId)">@v.Brand @v.Model - $@v.PricePerDay/day</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pick-up Location</label>
+                        <input type="text" name="PickUpLocation" id="PickUpLocation" class="form-control" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Drop-off Location</label>
+                        <input type="text" name="DropOffLocation" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Pick-up Date</label>
+                        <input type="date" name="PickUpDate" id="PickUpDate" class="form-control" value="@Model.PickUpDate.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Pick-up Time</label>
+                        <input type="time" name="PickUpTime" class="form-control" value="@Model.PickUpTime" />
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Drop-off Date</label>
+                        <input type="date" name="DropOffDate" id="DropOffDate" class="form-control" value="@Model.DropOffDate.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Drop-off Time</label>
+                        <input type="time" name="DropOffTime" class="form-control" value="@Model.DropOffTime" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="CustomerName" class="form-control" required />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="CustomerEmail" class="form-control" required />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" name="CustomerPhone" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Insurance</label>
+                    <select name="InsuranceType" id="InsuranceType" class="form-select">
+                        <option value="basic">Basic (included)</option>
+                        <option value="premium">Premium (+$25/day)</option>
+                        <option value="zero">Zero-Deductible (+$50/day)</option>
+                    </select>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="HasChauffeur" id="HasChauffeur" value="true" class="form-check-input" />
+                    <label class="form-check-label" for="HasChauffeur">Add a professional chauffeur (+$80/day)</label>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Payment Method</label>
+                    <select name="PaymentMethod" class="form-select">
+                        <option value="cash">Cash</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="vnpay">VNPay</option>
+                        <option value="momo">Momo</option>
+                        <option value="stripe">Stripe</option>
+                        <option value="installment">Installment</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Promo Code</label>
+                        <input type="text" name="PromoCode" id="PromoCode" class="form-control" placeholder="e.g. SUMMER10" />
+                    </div>
+                    <div class="col-md-4 mb-3 form-check d-flex align-items-end">
+                        <div>
+                            <input type="checkbox" name="UseLoyaltyPoints" id="UseLoyaltyPoints" value="true" class="form-check-input me-1" />
+                            <label class="form-check-label">Use loyalty points (-$50)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-warning text-dark btn-lg w-100">Confirm Booking</button>
+            </form>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card p-4 sticky-top" style="top:90px;">
+                <h5>Price Summary</h5>
+                <div id="quoteBox">
+                    <div class="d-flex justify-content-between"><span>Days</span><span id="q-days">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Base Price</span><span id="q-base">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Insurance</span><span id="q-insurance">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Chauffeur</span><span id="q-chauffeur">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Subtotal</span><span id="q-subtotal">-</span></div>
+                    <div class="d-flex justify-content-between text-success"><span>Discount</span><span id="q-discount">-</span></div>
+                    <hr />
+                    <div class="d-flex justify-content-between fs-5 fw-bold"><span>Total</span><span id="q-total" class="text-warning">-</span></div>
+                    <div id="q-promo-message" class="small mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+    async function refreshQuote() {
+        const vehicleId = parseInt(document.getElementById('VehicleId').value);
+        const pickUpDate = document.getElementById('PickUpDate').value;
+        const dropOffDate = document.getElementById('DropOffDate').value;
+        const insuranceType = document.getElementById('InsuranceType').value;
+        const hasChauffeur = document.getElementById('HasChauffeur').checked;
+        const promoCode = document.getElementById('PromoCode').value;
+        const useLoyaltyPoints = document.getElementById('UseLoyaltyPoints').checked;
+
+        if (!vehicleId || !pickUpDate || !dropOffDate) return;
+
+        const res = await fetch('@Url.Action("Quote", "Booking")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                vehicleId, pickUpDate, dropOffDate, insuranceType, hasChauffeur, promoCode, useLoyaltyPoints
+            })
+        });
+
+        if (!res.ok) return;
+        const q = await res.json();
+
+        document.getElementById('q-days').textContent = q.days;
+        document.getElementById('q-base').textContent = '$' + q.basePrice.toFixed(2);
+        document.getElementById('q-insurance').textContent = '$' + q.insurancePrice.toFixed(2);
+        document.getElementById('q-chauffeur').textContent = '$' + q.chauffeurPrice.toFixed(2);
+        document.getElementById('q-subtotal').textContent = '$' + q.subtotal.toFixed(2);
+        document.getElementById('q-discount').textContent = '-$' + q.discountAmount.toFixed(2);
+        document.getElementById('q-total').textContent = '$' + q.totalPrice.toFixed(2);
+
+        const msgBox = document.getElementById('q-promo-message');
+        if (q.promoMessage) {
+            msgBox.textContent = q.promoMessage;
+            msgBox.className = 'small mt-2 ' + (q.promoValid ? 'text-success' : 'text-danger');
+        } else {
+            msgBox.textContent = '';
+        }
+    }
+
+    ['VehicleId', 'PickUpDate', 'DropOffDate', 'InsuranceType', 'HasChauffeur', 'PromoCode', 'UseLoyaltyPoints']
+        .forEach(id => document.getElementById(id).addEventListener('change', refreshQuote));
+    document.getElementById('PromoCode').addEventListener('blur', refreshQuote);
+
+    document.addEventListener('DOMContentLoaded', refreshQuote);
+</script>
+}

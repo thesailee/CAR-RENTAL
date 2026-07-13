@@ -1,0 +1,25 @@
+@model List<BlogPost>
+@{
+    ViewData["Title"] = "Blog";
+}
+
+<div class="container py-5">
+    <h1 class="mb-4">Blog</h1>
+    <div class="row g-4">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="@p.Image" class="card-img-top" style="height:200px;object-fit:cover;" alt="@p.Title" />
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">@p.Category</span>
+                        <h5 class="card-title">@p.Title</h5>
+                        <p class="card-text small text-secondary">@p.Summary</p>
+                        <p class="small text-secondary">By @p.Author &middot; @p.Date.ToString("dd/MM/yyyy")</p>
+                        <a class="btn btn-sm btn-outline-warning" asp-controller="Blog" asp-action="Details" asp-route-id="@p.Id">Read More</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

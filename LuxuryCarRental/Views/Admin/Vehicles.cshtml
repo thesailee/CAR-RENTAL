@@ -1,0 +1,34 @@
+@model List<Vehicle>
+@{
+    ViewData["Title"] = "Vehicles";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Vehicles</h1>
+    <a class="btn btn-warning text-dark" asp-controller="Admin" asp-action="VehicleCreate">+ Add Vehicle</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price/day</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td><img src="@v.Image" style="width:80px;height:50px;object-fit:cover;" class="rounded" /></td>
+                    <td>@v.Brand @v.Model</td>
+                    <td>@v.Category</td>
+                    <td>$@v.PricePerDay</td>
+                    <td><span class="badge @(v.Status == "Available" ? "bg-success" : v.Status == "Booked" ? "bg-warning text-dark" : "bg-danger")">@v.Status</span></td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-light" asp-controller="Admin" asp-action="VehicleEdit" asp-route-id="@v.Id">Edit</a>
+                        <form asp-controller="Admin" asp-action="VehicleDelete" asp-route-id="@v.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this vehicle?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

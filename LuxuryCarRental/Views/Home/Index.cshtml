@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Home";
+    var featured = ViewBag.FeaturedVehicles as List<Vehicle> ?? new();
+    var posts = ViewBag.LatestPosts as List<BlogPost> ?? new();
+    var testimonials = ViewBag.Testimonials as List<Testimonial> ?? new();
+}
+
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Drive Your Dream. <span class="text-warning">Today.</span></h1>
+        <p class="lead">Premium luxury sedans, sports cars, and SUVs delivered right to your door.</p>
+        <a class="btn btn-warning btn-lg text-dark fw-bold mt-3" asp-controller="Fleet" asp-action="Index">Explore Our Fleet</a>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="mb-4">Featured Vehicles</h2>
+    <div class="row g-4">
+        @foreach (var v in featured)
+        {
+            <div class="col-md-4">
+                <div class="card vehicle-card h-100">
+                    <img src="@v.Image" class="card-img-top" alt="@v.Brand @v.Model" />
+                    <div class="card-body">
+                        <h5 class="card-title">@v.Brand @v.Model</h5>
+                        <p class="card-text text-secondary">@v.Category &middot; @v.Seats seats &middot; @v.Transmission</p>
+                        <p class="price-badge">$@v.PricePerDay / day</p>
+                        <a class="btn btn-outline-warning w-100" asp-controller="Fleet" asp-action="Details" asp-route-id="@v.Id">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="mb-4">What Our Clients Say</h2>
+    <div class="row g-4">
+        @foreach (var t in testimonials)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <div class="d-flex align-items-center mb-2">
+                        <img src="@t.Avatar" class="rounded-circle me-2" style="width:48px;height:48px;object-fit:cover;" alt="@t.Name" />
+                        <div>
+                            <strong>@t.Name</strong>
+                            <div class="small text-secondary">@t.Role</div>
+                        </div>
+                    </div>
+                    <p class="fst-italic">"@t.Text"</p>
+                    <div class="text-warning">
+                        @for (int i = 0; i < t.Rating; i++)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="mb-4">Latest From The Blog</h2>
+    <div class="row g-4">
+        @foreach (var p in posts)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="@p.Image" class="card-img-top" style="height:180px;object-fit:cover;" alt="@p.Title" />
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">@p.Category</span>
+                        <h5 class="card-title">@p.Title</h5>
+                        <p class="card-text small text-secondary">@p.Summary</p>
+                        <a class="btn btn-sm btn-outline-light" asp-controller="Blog" asp-action="Details" asp-route-id="@p.Id">Read More</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

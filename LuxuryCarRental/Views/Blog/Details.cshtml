@@ -1,0 +1,18 @@
+@model BlogPost
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-5">
+    <div class="mx-auto" style="max-width:800px;">
+        <span class="badge bg-warning text-dark mb-2">@Model.Category</span>
+        <h1>@Model.Title</h1>
+        <p class="text-secondary">By @Model.Author &middot; @Model.Date.ToString("dd/MM/yyyy")</p>
+        <img src="@Model.Image" class="img-fluid rounded mb-4" alt="@Model.Title" />
+        @foreach (var paragraph in Model.Content.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        {
+            <p>@paragraph</p>
+        }
+        <a class="btn btn-outline-warning mt-3" asp-controller="Blog" asp-action="Index">Back to Blog</a>
+    </div>
+</div>

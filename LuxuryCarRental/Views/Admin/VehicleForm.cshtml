@@ -1,0 +1,97 @@
+@model VehicleFormViewModel
+@{
+    ViewData["Title"] = Model.Vehicle.Id == 0 ? "Add Vehicle" : "Edit Vehicle";
+    Layout = "_AdminLayout";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<form asp-controller="Admin" asp-action="VehicleSave" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Vehicle.Id" />
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Brand</label>
+            <input asp-for="Vehicle.Brand" class="form-control" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Model</label>
+            <input asp-for="Vehicle.Model" class="form-control" required />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="Vehicle.Category" class="form-select">
+                @foreach (var c in Model.Categories)
+                {
+                    <option value="@c" selected="@(c == Model.Vehicle.Category)">@c</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Price/day ($)</label>
+            <input asp-for="Vehicle.PricePerDay" type="number" step="0.01" class="form-control" required />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Status</label>
+            <select asp-for="Vehicle.Status" class="form-select">
+                <option value="Available">Available</option>
+                <option value="Booked">Booked</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Transmission</label>
+            <input asp-for="Vehicle.Transmission" class="form-control" />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Fuel Type</label>
+            <input asp-for="Vehicle.FuelType" class="form-control" />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Seats</label>
+            <input asp-for="Vehicle.Seats" type="number" class="form-control" />
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Main Image URL</label>
+        <input asp-for="Vehicle.Image" class="form-control" required />
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label class="form-label">Engine</label><input asp-for="Vehicle.Engine" class="form-control" /></div>
+        <div class="col-md-3 mb-3"><label class="form-label">Acceleration</label><input asp-for="Vehicle.Acceleration" class="form-control" /></div>
+        <div class="col-md-3 mb-3"><label class="form-label">Top Speed</label><input asp-for="Vehicle.TopSpeed" class="form-control" /></div>
+        <div class="col-md-3 mb-3"><label class="form-label">Horsepower</label><input asp-for="Vehicle.Horsepower" class="form-control" /></div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Features (one per line)</label>
+        <textarea asp-for="FeaturesText" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Vehicle.Available" type="checkbox" class="form-check-input" />
+        <label class="form-check-label">Available for booking</label>
+    </div>
+    <button type="submit" class="btn btn-warning text-dark">Save Vehicle</button>
+</form>
+
+@if (Model.Vehicle.Id != 0)
+{
+    <hr class="my-5" />
+    <h4>Maintenance Log</h4>
+    <ul class="list-group mb-3">
+        @foreach (var log in Model.Vehicle.MaintenanceLogs)
+        {
+            <li class="list-group-item bg-dark text-light">@log.Date.ToString("dd/MM/yyyy") - @log.Type - $@log.Cost - @log.Description</li>
+        }
+    </ul>
+    <form asp-controller="Admin" asp-action="VehicleAddMaintenance" method="post" class="row g-2">
+        <input type="hidden" name="vehicleId" value="@Model.Vehicle.Id" />
+        <div class="col-md-3"><input name="type" class="form-control" placeholder="Type (e.g. Oil Change)" required /></div>
+        <div class="col-md-3"><input name="cost" type="number" step="0.01" class="form-control" placeholder="Cost" required /></div>
+        <div class="col-md-4"><input name="description" class="form-control" placeholder="Description" /></div>
+        <div class="col-md-2"><button class="btn btn-outline-warning w-100" type="submit">Add Log</button></div>
+    </form>
+}

@@ -1,0 +1,100 @@
+@model VehicleDetailsViewModel
+@{
+    ViewData["Title"] = $"{Model.Vehicle.Brand} {Model.Vehicle.Model}";
+    var v = Model.Vehicle;
+}
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-md-6">
+            <img src="@v.Image" class="img-fluid rounded" alt="@v.Brand @v.Model" />
+        </div>
+        <div class="col-md-6">
+            <span class="badge bg-secondary mb-2">@v.Category</span>
+            <h1>@v.Brand @v.Model</h1>
+            <p class="price-badge">$@v.PricePerDay / day</p>
+            <p class="text-secondary">
+                @Model.AverageRating.ToString("0.0") <i class="bi bi-star-fill text-warning"></i> (@Model.Reviews.Count reviews)
+            </p>
+
+            <table class="table table-borderless">
+                <tr><td class="text-secondary">Engine</td><td>@v.Engine</td></tr>
+                <tr><td class="text-secondary">Acceleration</td><td>@v.Acceleration</td></tr>
+                <tr><td class="text-secondary">Top Speed</td><td>@v.TopSpeed</td></tr>
+                <tr><td class="text-secondary">Horsepower</td><td>@v.Horsepower</td></tr>
+                <tr><td class="text-secondary">Seats</td><td>@v.Seats</td></tr>
+                <tr><td class="text-secondary">Transmission</td><td>@v.Transmission</td></tr>
+                <tr><td class="text-secondary">Fuel Type</td><td>@v.FuelType</td></tr>
+            </table>
+
+            <h6>Features</h6>
+            <ul class="list-unstyled">
+                @foreach (var f in v.FeatureList)
+                {
+                    <li><i class="bi bi-check2-circle text-warning me-2"></i>@f</li>
+                }
+            </ul>
+
+            <div class="d-flex gap-2 mt-3">
+                <a class="btn btn-warning text-dark flex-grow-1" asp-controller="Booking" asp-action="Create" asp-route-vehicleId="@v.Id">Book This Car</a>
+                <form asp-controller="Fleet" asp-action="ToggleWishlist" asp-route-id="@v.Id" method="post">
+                    <button type="submit" class="btn @(Model.IsWishlisted ? "btn-danger" : "btn-outline-danger")">
+                        <i class="bi @(Model.IsWishlisted ? "bi-heart-fill" : "bi-heart")"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <h3 class="mb-4">Reviews</h3>
+    @foreach (var r in Model.Reviews)
+    {
+        <div class="card mb-3 p-3">
+            <div class="d-flex justify-content-between">
+                <strong>@r.CustomerName</strong>
+                <span class="text-warning">
+                    @for (int i = 0; i < r.Rating; i++)
+                    {
+                        <i class="bi bi-star-fill"></i>
+                    }
+                </span>
+            </div>
+            <p class="mb-1">@r.Comment</p>
+            <span class="small text-secondary">@r.Date.ToString("dd/MM/yyyy")</span>
+            @if (!string.IsNullOrWhiteSpace(r.OwnerReply))
+            {
+                <div class="alert alert-secondary mt-2 mb-0"><strong>Owner reply:</strong> @r.OwnerReply</div>
+            }
+        </div>
+    }
+    @if (!Model.Reviews.Any())
+    {
+        <p class="text-secondary">No reviews yet - be the first to review this vehicle!</p>
+    }
+
+    <form asp-controller="Fleet" asp-action="AddReview" method="post" class="card p-4 mt-4">
+        <input type="hidden" name="vehicleId" value="@v.Id" />
+        <h5>Leave a Review</h5>
+        <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" name="customerName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <select name="rating" class="form-select" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Average</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Terrible</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Comment</label>
+            <textarea name="comment" class="form-control" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning text-dark">Submit Review</button>
+    </form>
+</div>

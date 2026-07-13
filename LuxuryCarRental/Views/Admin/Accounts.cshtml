@@ -1,0 +1,26 @@
+@model List<UserAccount>
+@{
+    ViewData["Title"] = "Accounts";
+    Layout = "_AdminLayout";
+}
+
+<h1 class="mb-4">User Accounts</h1>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Loyalty</th><th>Joined</th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.Phone</td>
+                    <td><span class="badge @(u.Role == "Admin" ? "bg-danger" : "bg-secondary")">@u.Role</span></td>
+                    <td>@u.LoyaltyPoints pts</td>
+                    <td>@u.CreatedAt.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

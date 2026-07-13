@@ -1,0 +1,50 @@
+body {
+    background-color: #0b1220;
+    color: #e2e8f0;
+}
+
+.card {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    color: #e2e8f0;
+}
+
+.card-title, .card-text {
+    color: #e2e8f0;
+}
+
+.vehicle-card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.hero {
+    background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.85)),
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+    padding: 100px 0;
+    color: #fff;
+}
+
+.price-badge {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+.table {
+    color: #e2e8f0;
+}
+
+a {
+    text-decoration: none;
+}
+
+.form-control, .form-select {
+    background-color: #1f2937;
+    color: #e2e8f0;
+    border-color: #374151;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #1f2937;
+    color: #e2e8f0;
+}

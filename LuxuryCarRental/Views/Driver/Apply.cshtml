@@ -1,0 +1,39 @@
+@model DriverApplication
+@{
+    ViewData["Title"] = "Become a Driver";
+}
+
+<div class="container py-5">
+    <div class="card p-4 mx-auto" style="max-width:600px;">
+        <h1 class="mb-4 text-center">Become a Driver</h1>
+        <form asp-controller="Driver" asp-action="Apply" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Driver's License Number</label>
+                <input asp-for="LicenseNumber" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Preferred Vehicle Type</label>
+                <input asp-for="VehicleType" class="form-control" placeholder="e.g. Luxury Sedan, SUV" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Years of Driving Experience</label>
+                <input asp-for="Experience" type="number" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-warning text-dark w-100">Submit Application</button>
+        </form>
+    </div>
+</div>
