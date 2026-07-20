@@ -5,7 +5,7 @@
 
 <div class="container py-5">
     <div class="card p-4 mx-auto" style="max-width:450px;">
-        <h2 class="mb-4 text-center">Login</h2>
+        <h2 class="mb-4 text-center">Đăng Nhập</h2>
         <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
             @Html.AntiForgeryToken()
             <div asp-validation-summary="All" class="text-danger"></div>
@@ -14,17 +14,18 @@
                 <input asp-for="Email" class="form-control" />
             </div>
             <div class="mb-3">
-                <label class="form-label">Password</label>
+                <label class="form-label">Mật khẩu</label>
                 <input asp-for="Password" type="password" class="form-control" />
             </div>
-            <button type="submit" class="btn btn-warning text-dark w-100">Login</button>
+            <button type="submit" class="btn btn-warning text-dark w-100">Đăng Nhập</button>
         </form>
         <p class="text-center mt-3 mb-0">
-            Don't have an account? <a asp-controller="Account" asp-action="Register">Register</a>
+            Chưa có tài khoản? <a asp-controller="Account" asp-action="Register">Đăng ký</a>
         </p>
         <hr />
         <p class="small text-secondary text-center mb-0">
-            Demo accounts: admin@luxurycar.com / admin123 (Admin)<br />
+            Tài khoản demo:<br />
+            admin@luxurycar.com / admin123 (Admin)<br />
             customer@luxurycar.com / customer123 (Customer)
         </p>
     </div>

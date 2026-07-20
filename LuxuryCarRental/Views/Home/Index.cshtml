@@ -7,14 +7,14 @@
 
 <section class="hero text-center">
     <div class="container">
-        <h1 class="display-4 fw-bold">Drive Your Dream. <span class="text-warning">Today.</span></h1>
-        <p class="lead">Premium luxury sedans, sports cars, and SUVs delivered right to your door.</p>
-        <a class="btn btn-warning btn-lg text-dark fw-bold mt-3" asp-controller="Fleet" asp-action="Index">Explore Our Fleet</a>
+        <h1 class="display-4 fw-bold">Lái Xe Mơ Ước. <span class="text-warning">Ngay Hôm Nay.</span></h1>
+        <p class="lead">Sedan hạng sang, xe thể thao và SUV cao cấp, giao tận nơi.</p>
+        <a class="btn btn-warning btn-lg text-dark fw-bold mt-3" asp-controller="Fleet" asp-action="Index">Khám Phá Đội Xe</a>
     </div>
 </section>
 
 <section class="container py-5">
-    <h2 class="mb-4">Featured Vehicles</h2>
+    <h2 class="mb-4">Xe Nổi Bật</h2>
     <div class="row g-4">
         @foreach (var v in featured)
         {
@@ -23,9 +23,9 @@
                     <img src="@v.Image" class="card-img-top" alt="@v.Brand @v.Model" />
                     <div class="card-body">
                         <h5 class="card-title">@v.Brand @v.Model</h5>
-                        <p class="card-text text-secondary">@v.Category &middot; @v.Seats seats &middot; @v.Transmission</p>
-                        <p class="price-badge">$@v.PricePerDay / day</p>
-                        <a class="btn btn-outline-warning w-100" asp-controller="Fleet" asp-action="Details" asp-route-id="@v.Id">View Details</a>
+                        <p class="card-text text-secondary">@v.Category &middot; @v.Seats chỗ &middot; @v.Transmission</p>
+                        <p class="price-badge">$@v.PricePerDay / ngày</p>
+                        <a class="btn btn-outline-warning w-100" asp-controller="Fleet" asp-action="Details" asp-route-id="@v.Id">Xem Chi Tiết</a>
                     </div>
                 </div>
             </div>
@@ -34,7 +34,7 @@
 </section>
 
 <section class="container py-5">
-    <h2 class="mb-4">What Our Clients Say</h2>
+    <h2 class="mb-4">Khách Hàng Nói Gì</h2>
     <div class="row g-4">
         @foreach (var t in testimonials)
         {
@@ -61,7 +61,7 @@
 </section>
 
 <section class="container py-5">
-    <h2 class="mb-4">Latest From The Blog</h2>
+    <h2 class="mb-4">Bài Viết Mới Nhất</h2>
     <div class="row g-4">
         @foreach (var p in posts)
         {
@@ -72,7 +72,7 @@
                         <span class="badge bg-warning text-dark mb-2">@p.Category</span>
                         <h5 class="card-title">@p.Title</h5>
                         <p class="card-text small text-secondary">@p.Summary</p>
-                        <a class="btn btn-sm btn-outline-light" asp-controller="Blog" asp-action="Details" asp-route-id="@p.Id">Read More</a>
+                        <a class="btn btn-sm btn-outline-light" asp-controller="Blog" asp-action="Details" asp-route-id="@p.Id">Đọc Thêm</a>
                     </div>
                 </div>
             </div>

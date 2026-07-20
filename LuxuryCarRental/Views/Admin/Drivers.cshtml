@@ -4,11 +4,11 @@
     Layout = "_AdminLayout";
 }
 
-<h1 class="mb-4">Driver Applications</h1>
+<h1 class="mb-4">Đơn Ứng Tuyển Tài Xế</h1>
 
 <div class="table-responsive">
     <table class="table align-middle">
-        <thead><tr><th>Name</th><th>Contact</th><th>License #</th><th>Vehicle Type</th><th>Experience</th><th>Status</th></tr></thead>
+        <thead><tr><th>Họ tên</th><th>Liên hệ</th><th>Số GPLX</th><th>Loại xe</th><th>Kinh nghiệm</th><th>Trạng thái</th></tr></thead>
         <tbody>
             @foreach (var d in Model)
             {
@@ -17,7 +17,7 @@
                     <td>@d.Email<br /><span class="small text-secondary">@d.Phone</span></td>
                     <td>@d.LicenseNumber</td>
                     <td>@d.VehicleType</td>
-                    <td>@d.Experience yrs</td>
+                    <td>@d.Experience năm</td>
                     <td>
                         <form asp-controller="Admin" asp-action="DriverUpdateStatus" asp-route-id="@d.Id" method="post" class="d-flex gap-1">
                             <select name="status" class="form-select form-select-sm">
@@ -26,7 +26,7 @@
                                     <option value="@s" selected="@(s == d.Status)">@s</option>
                                 }
                             </select>
-                            <button class="btn btn-sm btn-outline-warning" type="submit">Update</button>
+                            <button class="btn btn-sm btn-outline-warning" type="submit">Cập nhật</button>
                         </form>
                     </td>
                 </tr>

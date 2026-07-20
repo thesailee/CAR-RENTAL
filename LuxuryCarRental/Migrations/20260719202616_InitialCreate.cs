@@ -1,7 +1,4 @@
-using System;
-using LuxuryCarRental.Data;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
+﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -9,8 +6,6 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LuxuryCarRental.Migrations
 {
     /// <inheritdoc />
-    [DbContext(typeof(LuxuryCarDbContext))]
-    [Migration("20260712000000_InitialCreate")]
     public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
@@ -30,7 +25,10 @@ namespace LuxuryCarRental.Migrations
                     Date = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Author = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false)
                 },
-                constraints: table => table.PrimaryKey("PK_BlogPosts", x => x.Id));
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_BlogPosts", x => x.Id);
+                });
 
             migrationBuilder.CreateTable(
                 name: "DriverApplications",
@@ -47,7 +45,10 @@ namespace LuxuryCarRental.Migrations
                     Status = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     AppliedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
-                constraints: table => table.PrimaryKey("PK_DriverApplications", x => x.Id));
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DriverApplications", x => x.Id);
+                });
 
             migrationBuilder.CreateTable(
                 name: "PromoCodes",
@@ -65,7 +66,10 @@ namespace LuxuryCarRental.Migrations
                     Description = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: false),
                     IsFlashSale = table.Column<bool>(type: "bit", nullable: false)
                 },
-                constraints: table => table.PrimaryKey("PK_PromoCodes", x => x.Id));
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PromoCodes", x => x.Id);
+                });
 
             migrationBuilder.CreateTable(
                 name: "Testimonials",
@@ -80,7 +84,10 @@ namespace LuxuryCarRental.Migrations
                     Text = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                     VehicleModel = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false)
                 },
-                constraints: table => table.PrimaryKey("PK_Testimonials", x => x.Id));
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Testimonials", x => x.Id);
+                });
 
             migrationBuilder.CreateTable(
                 name: "UserAccounts",
@@ -101,7 +108,10 @@ namespace LuxuryCarRental.Migrations
                     LoyaltyPoints = table.Column<int>(type: "int", nullable: false),
                     IsVip = table.Column<bool>(type: "bit", nullable: false)
                 },
-                constraints: table => table.PrimaryKey("PK_UserAccounts", x => x.Id));
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_UserAccounts", x => x.Id);
+                });
 
             migrationBuilder.CreateTable(
                 name: "Vehicles",
@@ -128,86 +138,9 @@ namespace LuxuryCarRental.Migrations
                     InsuranceExpiry = table.Column<DateTime>(type: "datetime2", nullable: true),
                     RegistrationExpiry = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
-                constraints: table => table.PrimaryKey("PK_Vehicles", x => x.Id));
-
-            migrationBuilder.CreateTable(
-                name: "MaintenanceLogs",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    VehicleId = table.Column<int>(type: "int", nullable: false),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Type = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    Cost = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false)
-                },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MaintenanceLogs", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_MaintenanceLogs_Vehicles_VehicleId",
-                        column: x => x.VehicleId,
-                        principalTable: "Vehicles",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Reviews",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    VehicleId = table.Column<int>(type: "int", nullable: false),
-                    UserAccountId = table.Column<int>(type: "int", nullable: true),
-                    CustomerName = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
-                    Rating = table.Column<int>(type: "int", nullable: false),
-                    Comment = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
-                    Images = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    OwnerReply = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Reviews", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Reviews_Vehicles_VehicleId",
-                        column: x => x.VehicleId,
-                        principalTable: "Vehicles",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Reviews_UserAccounts_UserAccountId",
-                        column: x => x.UserAccountId,
-                        principalTable: "UserAccounts",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.SetNull);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "WishlistItems",
-                columns: table => new
-                {
-                    UserAccountId = table.Column<int>(type: "int", nullable: false),
-                    VehicleId = table.Column<int>(type: "int", nullable: false),
-                    AddedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_WishlistItems", x => new { x.UserAccountId, x.VehicleId });
-                    table.ForeignKey(
-                        name: "FK_WishlistItems_UserAccounts_UserAccountId",
-                        column: x => x.UserAccountId,
-                        principalTable: "UserAccounts",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_WishlistItems_Vehicles_VehicleId",
-                        column: x => x.VehicleId,
-                        principalTable: "Vehicles",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                    table.PrimaryKey("PK_Vehicles", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -252,11 +185,11 @@ namespace LuxuryCarRental.Migrations
                 {
                     table.PrimaryKey("PK_Bookings", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Bookings_Vehicles_VehicleId",
-                        column: x => x.VehicleId,
-                        principalTable: "Vehicles",
+                        name: "FK_Bookings_PromoCodes_PromoCodeId",
+                        column: x => x.PromoCodeId,
+                        principalTable: "PromoCodes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.SetNull);
                     table.ForeignKey(
                         name: "FK_Bookings_UserAccounts_UserAccountId",
                         column: x => x.UserAccountId,
@@ -264,37 +197,173 @@ namespace LuxuryCarRental.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.SetNull);
                     table.ForeignKey(
-                        name: "FK_Bookings_PromoCodes_PromoCodeId",
-                        column: x => x.PromoCodeId,
-                        principalTable: "PromoCodes",
+                        name: "FK_Bookings_Vehicles_VehicleId",
+                        column: x => x.VehicleId,
+                        principalTable: "Vehicles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.SetNull);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
-            migrationBuilder.CreateIndex(name: "IX_MaintenanceLogs_VehicleId", table: "MaintenanceLogs", column: "VehicleId");
-            migrationBuilder.CreateIndex(name: "IX_Reviews_VehicleId", table: "Reviews", column: "VehicleId");
-            migrationBuilder.CreateIndex(name: "IX_Reviews_UserAccountId", table: "Reviews", column: "UserAccountId");
-            migrationBuilder.CreateIndex(name: "IX_WishlistItems_VehicleId", table: "WishlistItems", column: "VehicleId");
-            migrationBuilder.CreateIndex(name: "IX_Bookings_VehicleId", table: "Bookings", column: "VehicleId");
-            migrationBuilder.CreateIndex(name: "IX_Bookings_UserAccountId", table: "Bookings", column: "UserAccountId");
-            migrationBuilder.CreateIndex(name: "IX_Bookings_PromoCodeId", table: "Bookings", column: "PromoCodeId");
-            migrationBuilder.CreateIndex(name: "IX_UserAccounts_Email", table: "UserAccounts", column: "Email", unique: true);
-            migrationBuilder.CreateIndex(name: "IX_PromoCodes_Code", table: "PromoCodes", column: "Code", unique: true);
+            migrationBuilder.CreateTable(
+                name: "MaintenanceLogs",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    VehicleId = table.Column<int>(type: "int", nullable: false),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Type = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Cost = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MaintenanceLogs", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_MaintenanceLogs_Vehicles_VehicleId",
+                        column: x => x.VehicleId,
+                        principalTable: "Vehicles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Reviews",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    VehicleId = table.Column<int>(type: "int", nullable: false),
+                    UserAccountId = table.Column<int>(type: "int", nullable: true),
+                    CustomerName = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
+                    Rating = table.Column<int>(type: "int", nullable: false),
+                    Comment = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
+                    Images = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    OwnerReply = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Reviews", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Reviews_UserAccounts_UserAccountId",
+                        column: x => x.UserAccountId,
+                        principalTable: "UserAccounts",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.SetNull);
+                    table.ForeignKey(
+                        name: "FK_Reviews_Vehicles_VehicleId",
+                        column: x => x.VehicleId,
+                        principalTable: "Vehicles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "WishlistItems",
+                columns: table => new
+                {
+                    UserAccountId = table.Column<int>(type: "int", nullable: false),
+                    VehicleId = table.Column<int>(type: "int", nullable: false),
+                    AddedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_WishlistItems", x => new { x.UserAccountId, x.VehicleId });
+                    table.ForeignKey(
+                        name: "FK_WishlistItems_UserAccounts_UserAccountId",
+                        column: x => x.UserAccountId,
+                        principalTable: "UserAccounts",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_WishlistItems_Vehicles_VehicleId",
+                        column: x => x.VehicleId,
+                        principalTable: "Vehicles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bookings_PromoCodeId",
+                table: "Bookings",
+                column: "PromoCodeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bookings_UserAccountId",
+                table: "Bookings",
+                column: "UserAccountId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bookings_VehicleId",
+                table: "Bookings",
+                column: "VehicleId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_MaintenanceLogs_VehicleId",
+                table: "MaintenanceLogs",
+                column: "VehicleId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PromoCodes_Code",
+                table: "PromoCodes",
+                column: "Code",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Reviews_UserAccountId",
+                table: "Reviews",
+                column: "UserAccountId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Reviews_VehicleId",
+                table: "Reviews",
+                column: "VehicleId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UserAccounts_Email",
+                table: "UserAccounts",
+                column: "Email",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_WishlistItems_VehicleId",
+                table: "WishlistItems",
+                column: "VehicleId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(name: "Bookings");
-            migrationBuilder.DropTable(name: "WishlistItems");
-            migrationBuilder.DropTable(name: "Reviews");
-            migrationBuilder.DropTable(name: "MaintenanceLogs");
-            migrationBuilder.DropTable(name: "PromoCodes");
-            migrationBuilder.DropTable(name: "UserAccounts");
-            migrationBuilder.DropTable(name: "Vehicles");
-            migrationBuilder.DropTable(name: "BlogPosts");
-            migrationBuilder.DropTable(name: "DriverApplications");
-            migrationBuilder.DropTable(name: "Testimonials");
+            migrationBuilder.DropTable(
+                name: "BlogPosts");
+
+            migrationBuilder.DropTable(
+                name: "Bookings");
+
+            migrationBuilder.DropTable(
+                name: "DriverApplications");
+
+            migrationBuilder.DropTable(
+                name: "MaintenanceLogs");
+
+            migrationBuilder.DropTable(
+                name: "Reviews");
+
+            migrationBuilder.DropTable(
+                name: "Testimonials");
+
+            migrationBuilder.DropTable(
+                name: "WishlistItems");
+
+            migrationBuilder.DropTable(
+                name: "PromoCodes");
+
+            migrationBuilder.DropTable(
+                name: "UserAccounts");
+
+            migrationBuilder.DropTable(
+                name: "Vehicles");
         }
     }
 }

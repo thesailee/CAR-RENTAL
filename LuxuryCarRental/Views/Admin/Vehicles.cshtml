@@ -5,13 +5,13 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>Vehicles</h1>
-    <a class="btn btn-warning text-dark" asp-controller="Admin" asp-action="VehicleCreate">+ Add Vehicle</a>
+    <h1>Quản Lý Xe</h1>
+    <a class="btn btn-warning text-dark" asp-controller="Admin" asp-action="VehicleCreate">+ Thêm Xe</a>
 </div>
 
 <div class="table-responsive">
     <table class="table align-middle">
-        <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price/day</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Hình ảnh</th><th>Tên xe</th><th>Danh mục</th><th>Giá / ngày</th><th>Trạng thái</th><th></th></tr></thead>
         <tbody>
             @foreach (var v in Model)
             {
@@ -22,9 +22,9 @@
                     <td>$@v.PricePerDay</td>
                     <td><span class="badge @(v.Status == "Available" ? "bg-success" : v.Status == "Booked" ? "bg-warning text-dark" : "bg-danger")">@v.Status</span></td>
                     <td>
-                        <a class="btn btn-sm btn-outline-light" asp-controller="Admin" asp-action="VehicleEdit" asp-route-id="@v.Id">Edit</a>
-                        <form asp-controller="Admin" asp-action="VehicleDelete" asp-route-id="@v.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this vehicle?');">
-                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        <a class="btn btn-sm btn-outline-light" asp-controller="Admin" asp-action="VehicleEdit" asp-route-id="@v.Id">Sửa</a>
+                        <form asp-controller="Admin" asp-action="VehicleDelete" asp-route-id="@v.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa xe này?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button>
                         </form>
                     </td>
                 </tr>

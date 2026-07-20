@@ -4,7 +4,7 @@
 }
 
 <div class="container py-5">
-    <h1 class="mb-4">My Profile</h1>
+    <h1 class="mb-4">Hồ Sơ Của Tôi</h1>
 
     <div class="row g-4">
         <div class="col-md-4">
@@ -14,15 +14,15 @@
                 <p class="text-secondary mb-1">@Model.User.Email</p>
                 <p class="text-secondary mb-1">@Model.User.Phone</p>
                 <span class="badge bg-info text-dark mb-2">@Model.User.Role</span>
-                <p class="mb-0">Loyalty Points: <strong class="text-warning">@Model.User.LoyaltyPoints</strong></p>
+                <p class="mb-0">Điểm tích lũy: <strong class="text-warning">@Model.User.LoyaltyPoints</strong></p>
             </div>
         </div>
 
         <div class="col-md-8">
-            <h4>My Bookings</h4>
+            <h4>Đơn Đặt Xe Của Tôi</h4>
             <div class="table-responsive mb-4">
                 <table class="table">
-                    <thead><tr><th>Vehicle</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+                    <thead><tr><th>Xe</th><th>Thời gian thuê</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
                     <tbody>
                         @foreach (var b in Model.Bookings)
                         {
@@ -35,13 +35,13 @@
                         }
                         @if (!Model.Bookings.Any())
                         {
-                            <tr><td colspan="4" class="text-secondary text-center">No bookings yet.</td></tr>
+                            <tr><td colspan="4" class="text-secondary text-center">Chưa có đơn đặt xe nào.</td></tr>
                         }
                     </tbody>
                 </table>
             </div>
 
-            <h4>My Wishlist</h4>
+            <h4>Danh Sách Yêu Thích</h4>
             <div class="row g-3">
                 @foreach (var v in Model.Wishlist)
                 {
@@ -50,15 +50,15 @@
                             <img src="@v.Image" style="width:100px;height:70px;object-fit:cover;" class="rounded" />
                             <div>
                                 <strong>@v.Brand @v.Model</strong>
-                                <div class="text-warning">$@v.PricePerDay/day</div>
-                                <a class="btn btn-sm btn-outline-warning mt-1" asp-controller="Fleet" asp-action="Details" asp-route-id="@v.Id">View</a>
+                                <div class="text-warning">$@v.PricePerDay/ ngày</div>
+                                <a class="btn btn-sm btn-outline-warning mt-1" asp-controller="Fleet" asp-action="Details" asp-route-id="@v.Id">Xem</a>
                             </div>
                         </div>
                     </div>
                 }
                 @if (!Model.Wishlist.Any())
                 {
-                    <p class="text-secondary">Your wishlist is empty.</p>
+                    <p class="text-secondary">Danh sách yêu thích của bạn đang trống.</p>
                 }
             </div>
         </div>

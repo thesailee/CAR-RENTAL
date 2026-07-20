@@ -4,13 +4,13 @@
 }
 
 <div class="container py-5">
-    <h1 class="mb-4">My Bookings</h1>
+    <h1 class="mb-4">Đơn Đặt Xe Của Tôi</h1>
 
     <div class="table-responsive">
         <table class="table align-middle">
             <thead>
                 <tr>
-                    <th>Vehicle</th><th>Pick-up</th><th>Drop-off</th><th>Total</th><th>Status</th><th>Payment</th><th></th>
+                    <th>Xe</th><th>Ngày đón</th><th>Ngày trả</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thanh toán</th><th></th>
                 </tr>
             </thead>
             <tbody>
@@ -26,8 +26,8 @@
                         <td>
                             @if (b.Status != "cancelled" && b.Status != "completed")
                             {
-                                <form asp-controller="Booking" asp-action="Cancel" asp-route-id="@b.Id" method="post" onsubmit="return confirm('Cancel this booking?');">
-                                    <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+                                <form asp-controller="Booking" asp-action="Cancel" asp-route-id="@b.Id" method="post" onsubmit="return confirm('Hủy đơn đặt xe này?');">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Hủy</button>
                                 </form>
                             }
                         </td>
@@ -35,7 +35,7 @@
                 }
                 @if (!Model.Any())
                 {
-                    <tr><td colspan="7" class="text-center text-secondary">You have no bookings yet.</td></tr>
+                    <tr><td colspan="7" class="text-center text-secondary">Bạn chưa có đơn đặt xe nào.</td></tr>
                 }
             </tbody>
         </table>

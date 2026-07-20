@@ -4,7 +4,7 @@
 }
 
 <div class="container py-5">
-    <h1 class="mb-4">Book Your Vehicle</h1>
+    <h1 class="mb-4">Đặt Xe</h1>
 
     <div class="row g-5">
         <div class="col-md-7">
@@ -13,48 +13,48 @@
                 <div asp-validation-summary="All" class="text-danger"></div>
 
                 <div class="mb-3">
-                    <label class="form-label">Vehicle</label>
+                    <label class="form-label">Xe</label>
                     <select name="VehicleId" id="VehicleId" class="form-select">
                         @foreach (var v in Model.AvailableVehicles)
                         {
-                            <option value="@v.Id" data-price="@v.PricePerDay" selected="@(v.Id == Model.VehicleId)">@v.Brand @v.Model - $@v.PricePerDay/day</option>
+                            <option value="@v.Id" data-price="@v.PricePerDay" selected="@(v.Id == Model.VehicleId)">@v.Brand @v.Model - $@v.PricePerDay/ ngày</option>
                         }
                     </select>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Pick-up Location</label>
+                        <label class="form-label">Điểm đón</label>
                         <input type="text" name="PickUpLocation" id="PickUpLocation" class="form-control" required />
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Drop-off Location</label>
+                        <label class="form-label">Điểm trả</label>
                         <input type="text" name="DropOffLocation" class="form-control" required />
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Pick-up Date</label>
+                        <label class="form-label">Ngày đón</label>
                         <input type="date" name="PickUpDate" id="PickUpDate" class="form-control" value="@Model.PickUpDate.ToString("yyyy-MM-dd")" required />
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Pick-up Time</label>
+                        <label class="form-label">Giờ đón</label>
                         <input type="time" name="PickUpTime" class="form-control" value="@Model.PickUpTime" />
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Drop-off Date</label>
+                        <label class="form-label">Ngày trả</label>
                         <input type="date" name="DropOffDate" id="DropOffDate" class="form-control" value="@Model.DropOffDate.ToString("yyyy-MM-dd")" required />
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Drop-off Time</label>
+                        <label class="form-label">Giờ trả</label>
                         <input type="time" name="DropOffTime" class="form-control" value="@Model.DropOffTime" />
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-4 mb-3">
-                        <label class="form-label">Full Name</label>
+                        <label class="form-label">Họ và tên</label>
                         <input type="text" name="CustomerName" class="form-control" required />
                     </div>
                     <div class="col-md-4 mb-3">
@@ -62,66 +62,66 @@
                         <input type="email" name="CustomerEmail" class="form-control" required />
                     </div>
                     <div class="col-md-4 mb-3">
-                        <label class="form-label">Phone</label>
+                        <label class="form-label">Số điện thoại</label>
                         <input type="text" name="CustomerPhone" class="form-control" required />
                     </div>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Insurance</label>
+                    <label class="form-label">Bảo hiểm</label>
                     <select name="InsuranceType" id="InsuranceType" class="form-select">
-                        <option value="basic">Basic (included)</option>
-                        <option value="premium">Premium (+$25/day)</option>
-                        <option value="zero">Zero-Deductible (+$50/day)</option>
+                        <option value="basic">Cơ bản (miễn phí)</option>
+                        <option value="premium">Cao cấp (+$25/ngày)</option>
+                        <option value="zero">Miễn khấu trừ (+$50/ngày)</option>
                     </select>
                 </div>
 
                 <div class="form-check mb-3">
                     <input type="checkbox" name="HasChauffeur" id="HasChauffeur" value="true" class="form-check-input" />
-                    <label class="form-check-label" for="HasChauffeur">Add a professional chauffeur (+$80/day)</label>
+                    <label class="form-check-label" for="HasChauffeur">Thêm tài xế chuyên nghiệp (+$80/ngày)</label>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Payment Method</label>
+                    <label class="form-label">Phương thức thanh toán</label>
                     <select name="PaymentMethod" class="form-select">
-                        <option value="cash">Cash</option>
-                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="cash">Tiền mặt</option>
+                        <option value="bank_transfer">Chuyển khoản ngân hàng</option>
                         <option value="vnpay">VNPay</option>
                         <option value="momo">Momo</option>
                         <option value="stripe">Stripe</option>
-                        <option value="installment">Installment</option>
+                        <option value="installment">Trả góp</option>
                     </select>
                 </div>
 
                 <div class="row">
                     <div class="col-md-8 mb-3">
-                        <label class="form-label">Promo Code</label>
+                        <label class="form-label">Mã giảm giá</label>
                         <input type="text" name="PromoCode" id="PromoCode" class="form-control" placeholder="e.g. SUMMER10" />
                     </div>
                     <div class="col-md-4 mb-3 form-check d-flex align-items-end">
                         <div>
                             <input type="checkbox" name="UseLoyaltyPoints" id="UseLoyaltyPoints" value="true" class="form-check-input me-1" />
-                            <label class="form-check-label">Use loyalty points (-$50)</label>
+                            <label class="form-check-label">Dùng điểm tích lũy (-$50)</label>
                         </div>
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-warning text-dark btn-lg w-100">Confirm Booking</button>
+                <button type="submit" class="btn btn-warning text-dark btn-lg w-100">Xác Nhận Đặt Xe</button>
             </form>
         </div>
 
         <div class="col-md-5">
             <div class="card p-4 sticky-top" style="top:90px;">
-                <h5>Price Summary</h5>
+                <h5>Tóm Tắt Giá</h5>
                 <div id="quoteBox">
-                    <div class="d-flex justify-content-between"><span>Days</span><span id="q-days">-</span></div>
-                    <div class="d-flex justify-content-between"><span>Base Price</span><span id="q-base">-</span></div>
-                    <div class="d-flex justify-content-between"><span>Insurance</span><span id="q-insurance">-</span></div>
-                    <div class="d-flex justify-content-between"><span>Chauffeur</span><span id="q-chauffeur">-</span></div>
-                    <div class="d-flex justify-content-between"><span>Subtotal</span><span id="q-subtotal">-</span></div>
-                    <div class="d-flex justify-content-between text-success"><span>Discount</span><span id="q-discount">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Số ngày</span><span id="q-days">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Giá cơ bản</span><span id="q-base">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Bảo hiểm</span><span id="q-insurance">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Tài xế riêng</span><span id="q-chauffeur">-</span></div>
+                    <div class="d-flex justify-content-between"><span>Tạm tính</span><span id="q-subtotal">-</span></div>
+                    <div class="d-flex justify-content-between text-success"><span>Giảm giá</span><span id="q-discount">-</span></div>
                     <hr />
-                    <div class="d-flex justify-content-between fs-5 fw-bold"><span>Total</span><span id="q-total" class="text-warning">-</span></div>
+                    <div class="d-flex justify-content-between fs-5 fw-bold"><span>Tổng cộng</span><span id="q-total" class="text-warning">-</span></div>
                     <div id="q-promo-message" class="small mt-2"></div>
                 </div>
             </div>

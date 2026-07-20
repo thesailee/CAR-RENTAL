@@ -1,0 +1,875 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Trang chủ</value>
+  </data>
+  <data name="Nav_Fleet" xml:space="preserve">
+    <value>Đội xe</value>
+  </data>
+  <data name="Nav_Services" xml:space="preserve">
+    <value>Dịch vụ</value>
+  </data>
+  <data name="Nav_Blog" xml:space="preserve">
+    <value>Blog</value>
+  </data>
+  <data name="Nav_BecomeDriver" xml:space="preserve">
+    <value>Trở thành tài xế</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>Hồ sơ</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Quản trị</value>
+  </data>
+  <data name="Nav_Login" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Nav_Register" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="Nav_Logout" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="Nav_Hi" xml:space="preserve">
+    <value>Xin chào,</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>Dự án sinh viên ASP.NET Core MVC (.NET 8). Chuyển đổi từ nguyên mẫu React + TypeScript + Vite.</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Common_Update" xml:space="preserve">
+    <value>Cập nhật</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Có</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Không</value>
+  </data>
+  <data name="Common_Day" xml:space="preserve">
+    <value>ngày</value>
+  </data>
+  <data name="Common_PerDay" xml:space="preserve">
+    <value>/ ngày</value>
+  </data>
+  <data name="Common_View" xml:space="preserve">
+    <value>Xem</value>
+  </data>
+  <data name="Common_ConfirmDeleteVehicle" xml:space="preserve">
+    <value>Xóa xe này?</value>
+  </data>
+  <data name="Common_ConfirmDeletePromo" xml:space="preserve">
+    <value>Xóa mã giảm giá này?</value>
+  </data>
+  <data name="Common_ConfirmDeletePost" xml:space="preserve">
+    <value>Xóa bài viết này?</value>
+  </data>
+  <data name="Common_ConfirmCancelBooking" xml:space="preserve">
+    <value>Hủy đơn đặt xe này?</value>
+  </data>
+  <data name="Home_HeroTitle1" xml:space="preserve">
+    <value>Lái Xe Mơ Ước.</value>
+  </data>
+  <data name="Home_HeroTitle2" xml:space="preserve">
+    <value>Ngay Hôm Nay.</value>
+  </data>
+  <data name="Home_HeroSubtitle" xml:space="preserve">
+    <value>Sedan hạng sang, xe thể thao và SUV cao cấp, giao tận nơi.</value>
+  </data>
+  <data name="Home_ExploreFleet" xml:space="preserve">
+    <value>Khám Phá Đội Xe</value>
+  </data>
+  <data name="Home_FeaturedVehicles" xml:space="preserve">
+    <value>Xe Nổi Bật</value>
+  </data>
+  <data name="Home_ViewDetails" xml:space="preserve">
+    <value>Xem Chi Tiết</value>
+  </data>
+  <data name="Home_Testimonials" xml:space="preserve">
+    <value>Khách Hàng Nói Gì</value>
+  </data>
+  <data name="Home_LatestBlog" xml:space="preserve">
+    <value>Bài Viết Mới Nhất</value>
+  </data>
+  <data name="Home_ReadMore" xml:space="preserve">
+    <value>Đọc Thêm</value>
+  </data>
+  <data name="Services_Title" xml:space="preserve">
+    <value>Dịch Vụ Của Chúng Tôi</value>
+  </data>
+  <data name="Services_SelfDrive_Title" xml:space="preserve">
+    <value>Tự Lái</value>
+  </data>
+  <data name="Services_SelfDrive_Desc" xml:space="preserve">
+    <value>Thuê bất kỳ xe nào trong đội xe và tự lái với lựa chọn đón/trả xe linh hoạt.</value>
+  </data>
+  <data name="Services_Chauffeur_Title" xml:space="preserve">
+    <value>Dịch Vụ Tài Xế Riêng</value>
+  </data>
+  <data name="Services_Chauffeur_Desc" xml:space="preserve">
+    <value>Thư giãn với đội ngũ tài xế chuyên nghiệp, đồng phục lịch sự cho công việc hay giải trí.</value>
+  </data>
+  <data name="Services_Wedding_Title" xml:space="preserve">
+    <value>Gói Xe Cưới</value>
+  </data>
+  <data name="Services_Wedding_Desc" xml:space="preserve">
+    <value>Trang trí xe theo yêu cầu và tài xế được đào tạo phục vụ VIP đúng giờ cho ngày trọng đại.</value>
+  </data>
+  <data name="Fleet_Title" xml:space="preserve">
+    <value>Đội Xe Của Chúng Tôi</value>
+  </data>
+  <data name="Fleet_AllCategories" xml:space="preserve">
+    <value>Tất cả danh mục</value>
+  </data>
+  <data name="Fleet_MaxPrice" xml:space="preserve">
+    <value>Giá tối đa / ngày</value>
+  </data>
+  <data name="Fleet_AvailableOnly" xml:space="preserve">
+    <value>Chỉ xe còn trống</value>
+  </data>
+  <data name="Fleet_Filter" xml:space="preserve">
+    <value>Lọc</value>
+  </data>
+  <data name="Fleet_BookNow" xml:space="preserve">
+    <value>Đặt Ngay</value>
+  </data>
+  <data name="Fleet_NoMatch" xml:space="preserve">
+    <value>Không có xe nào phù hợp với bộ lọc của bạn.</value>
+  </data>
+  <data name="Vehicle_Seats" xml:space="preserve">
+    <value>chỗ</value>
+  </data>
+  <data name="Vehicle_Engine" xml:space="preserve">
+    <value>Động cơ</value>
+  </data>
+  <data name="Vehicle_Acceleration" xml:space="preserve">
+    <value>Tăng tốc</value>
+  </data>
+  <data name="Vehicle_TopSpeed" xml:space="preserve">
+    <value>Tốc độ tối đa</value>
+  </data>
+  <data name="Vehicle_Horsepower" xml:space="preserve">
+    <value>Mã lực</value>
+  </data>
+  <data name="Vehicle_SeatsLabel" xml:space="preserve">
+    <value>Số chỗ</value>
+  </data>
+  <data name="Vehicle_Transmission" xml:space="preserve">
+    <value>Hộp số</value>
+  </data>
+  <data name="Vehicle_FuelType" xml:space="preserve">
+    <value>Loại nhiên liệu</value>
+  </data>
+  <data name="Vehicle_Features" xml:space="preserve">
+    <value>Tính năng</value>
+  </data>
+  <data name="Vehicle_BookThisCar" xml:space="preserve">
+    <value>Đặt Xe Này</value>
+  </data>
+  <data name="Reviews_Title" xml:space="preserve">
+    <value>Đánh Giá</value>
+  </data>
+  <data name="Reviews_Count" xml:space="preserve">
+    <value>đánh giá</value>
+  </data>
+  <data name="Reviews_OwnerReply" xml:space="preserve">
+    <value>Phản hồi từ chủ xe:</value>
+  </data>
+  <data name="Reviews_None" xml:space="preserve">
+    <value>Chưa có đánh giá nào - hãy là người đầu tiên đánh giá xe này!</value>
+  </data>
+  <data name="Reviews_LeaveReview" xml:space="preserve">
+    <value>Viết Đánh Giá</value>
+  </data>
+  <data name="Reviews_YourName" xml:space="preserve">
+    <value>Tên của bạn</value>
+  </data>
+  <data name="Reviews_Rating" xml:space="preserve">
+    <value>Đánh giá</value>
+  </data>
+  <data name="Reviews_RatingExcellent" xml:space="preserve">
+    <value>5 - Xuất sắc</value>
+  </data>
+  <data name="Reviews_RatingGood" xml:space="preserve">
+    <value>4 - Tốt</value>
+  </data>
+  <data name="Reviews_RatingAverage" xml:space="preserve">
+    <value>3 - Trung bình</value>
+  </data>
+  <data name="Reviews_RatingPoor" xml:space="preserve">
+    <value>2 - Kém</value>
+  </data>
+  <data name="Reviews_RatingTerrible" xml:space="preserve">
+    <value>1 - Rất tệ</value>
+  </data>
+  <data name="Reviews_Comment" xml:space="preserve">
+    <value>Nhận xét</value>
+  </data>
+  <data name="Reviews_Submit" xml:space="preserve">
+    <value>Gửi Đánh Giá</value>
+  </data>
+  <data name="Booking_Title" xml:space="preserve">
+    <value>Đặt Xe</value>
+  </data>
+  <data name="Booking_Vehicle" xml:space="preserve">
+    <value>Xe</value>
+  </data>
+  <data name="Booking_PickUpLocation" xml:space="preserve">
+    <value>Điểm đón</value>
+  </data>
+  <data name="Booking_DropOffLocation" xml:space="preserve">
+    <value>Điểm trả</value>
+  </data>
+  <data name="Booking_PickUpDate" xml:space="preserve">
+    <value>Ngày đón</value>
+  </data>
+  <data name="Booking_PickUpTime" xml:space="preserve">
+    <value>Giờ đón</value>
+  </data>
+  <data name="Booking_DropOffDate" xml:space="preserve">
+    <value>Ngày trả</value>
+  </data>
+  <data name="Booking_DropOffTime" xml:space="preserve">
+    <value>Giờ trả</value>
+  </data>
+  <data name="Booking_FullName" xml:space="preserve">
+    <value>Họ và tên</value>
+  </data>
+  <data name="Booking_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Booking_Phone" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="Booking_Insurance" xml:space="preserve">
+    <value>Bảo hiểm</value>
+  </data>
+  <data name="Booking_InsuranceBasic" xml:space="preserve">
+    <value>Cơ bản (miễn phí)</value>
+  </data>
+  <data name="Booking_InsurancePremium" xml:space="preserve">
+    <value>Cao cấp (+$25/ngày)</value>
+  </data>
+  <data name="Booking_InsuranceZero" xml:space="preserve">
+    <value>Miễn khấu trừ (+$50/ngày)</value>
+  </data>
+  <data name="Booking_Chauffeur" xml:space="preserve">
+    <value>Thêm tài xế chuyên nghiệp (+$80/ngày)</value>
+  </data>
+  <data name="Booking_PaymentMethod" xml:space="preserve">
+    <value>Phương thức thanh toán</value>
+  </data>
+  <data name="Booking_PromoCode" xml:space="preserve">
+    <value>Mã giảm giá</value>
+  </data>
+  <data name="Booking_UseLoyaltyPoints" xml:space="preserve">
+    <value>Dùng điểm tích lũy (-$50)</value>
+  </data>
+  <data name="Booking_Confirm" xml:space="preserve">
+    <value>Xác Nhận Đặt Xe</value>
+  </data>
+  <data name="Booking_PriceSummary" xml:space="preserve">
+    <value>Tóm Tắt Giá</value>
+  </data>
+  <data name="Booking_Days" xml:space="preserve">
+    <value>Số ngày</value>
+  </data>
+  <data name="Booking_BasePrice" xml:space="preserve">
+    <value>Giá cơ bản</value>
+  </data>
+  <data name="Booking_InsuranceLine" xml:space="preserve">
+    <value>Bảo hiểm</value>
+  </data>
+  <data name="Booking_ChauffeurLine" xml:space="preserve">
+    <value>Tài xế riêng</value>
+  </data>
+  <data name="Booking_Subtotal" xml:space="preserve">
+    <value>Tạm tính</value>
+  </data>
+  <data name="Booking_Discount" xml:space="preserve">
+    <value>Giảm giá</value>
+  </data>
+  <data name="Booking_Total" xml:space="preserve">
+    <value>Tổng cộng</value>
+  </data>
+  <data name="Payment_Cash" xml:space="preserve">
+    <value>Tiền mặt</value>
+  </data>
+  <data name="Payment_BankTransfer" xml:space="preserve">
+    <value>Chuyển khoản ngân hàng</value>
+  </data>
+  <data name="Payment_VNPay" xml:space="preserve">
+    <value>VNPay</value>
+  </data>
+  <data name="Payment_Momo" xml:space="preserve">
+    <value>Momo</value>
+  </data>
+  <data name="Payment_Stripe" xml:space="preserve">
+    <value>Stripe</value>
+  </data>
+  <data name="Payment_Installment" xml:space="preserve">
+    <value>Trả góp</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>Đặt Xe Thành Công!</value>
+  </data>
+  <data name="Confirm_Ref" xml:space="preserve">
+    <value>Mã đặt xe #</value>
+  </data>
+  <data name="Confirm_Vehicle" xml:space="preserve">
+    <value>Xe</value>
+  </data>
+  <data name="Confirm_PickUp" xml:space="preserve">
+    <value>Đón xe</value>
+  </data>
+  <data name="Confirm_DropOff" xml:space="preserve">
+    <value>Trả xe</value>
+  </data>
+  <data name="Confirm_Duration" xml:space="preserve">
+    <value>Thời gian thuê</value>
+  </data>
+  <data name="Confirm_Insurance" xml:space="preserve">
+    <value>Bảo hiểm</value>
+  </data>
+  <data name="Confirm_Chauffeur" xml:space="preserve">
+    <value>Tài xế riêng</value>
+  </data>
+  <data name="Confirm_Discount" xml:space="preserve">
+    <value>Giảm giá</value>
+  </data>
+  <data name="Confirm_TotalPrice" xml:space="preserve">
+    <value>Tổng tiền</value>
+  </data>
+  <data name="Confirm_PaymentMethod" xml:space="preserve">
+    <value>Phương thức thanh toán</value>
+  </data>
+  <data name="Confirm_LoyaltyEarned" xml:space="preserve">
+    <value>Điểm tích lũy nhận được</value>
+  </data>
+  <data name="Confirm_Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Confirm_BackHome" xml:space="preserve">
+    <value>Về Trang Chủ</value>
+  </data>
+  <data name="Confirm_At" xml:space="preserve">
+    <value>lúc</value>
+  </data>
+  <data name="Confirm_On" xml:space="preserve">
+    <value>vào ngày</value>
+  </data>
+  <data name="MyBookings_Title" xml:space="preserve">
+    <value>Đơn Đặt Xe Của Tôi</value>
+  </data>
+  <data name="Table_Vehicle" xml:space="preserve">
+    <value>Xe</value>
+  </data>
+  <data name="Table_PickUp" xml:space="preserve">
+    <value>Ngày đón</value>
+  </data>
+  <data name="Table_DropOff" xml:space="preserve">
+    <value>Ngày trả</value>
+  </data>
+  <data name="Table_Total" xml:space="preserve">
+    <value>Tổng tiền</value>
+  </data>
+  <data name="Table_Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Table_Payment" xml:space="preserve">
+    <value>Thanh toán</value>
+  </data>
+  <data name="MyBookings_None" xml:space="preserve">
+    <value>Bạn chưa có đơn đặt xe nào.</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Đăng Nhập</value>
+  </data>
+  <data name="Login_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Login_Button" xml:space="preserve">
+    <value>Đăng Nhập</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>Chưa có tài khoản?</value>
+  </data>
+  <data name="Login_RegisterLink" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="Login_DemoAccounts" xml:space="preserve">
+    <value>Tài khoản demo:</value>
+  </data>
+  <data name="Register_Title" xml:space="preserve">
+    <value>Tạo Tài Khoản</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>Họ và tên</value>
+  </data>
+  <data name="Register_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Register_Phone" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="Register_Password" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Register_ConfirmPassword" xml:space="preserve">
+    <value>Xác nhận mật khẩu</value>
+  </data>
+  <data name="Register_Button" xml:space="preserve">
+    <value>Đăng Ký</value>
+  </data>
+  <data name="Register_HaveAccount" xml:space="preserve">
+    <value>Đã có tài khoản?</value>
+  </data>
+  <data name="Register_LoginLink" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Profile_Title" xml:space="preserve">
+    <value>Hồ Sơ Của Tôi</value>
+  </data>
+  <data name="Profile_LoyaltyPoints" xml:space="preserve">
+    <value>Điểm tích lũy:</value>
+  </data>
+  <data name="Profile_MyBookings" xml:space="preserve">
+    <value>Đơn Đặt Xe Của Tôi</value>
+  </data>
+  <data name="Profile_MyWishlist" xml:space="preserve">
+    <value>Danh Sách Yêu Thích</value>
+  </data>
+  <data name="Profile_NoBookings" xml:space="preserve">
+    <value>Chưa có đơn đặt xe nào.</value>
+  </data>
+  <data name="Profile_NoWishlist" xml:space="preserve">
+    <value>Danh sách yêu thích của bạn đang trống.</value>
+  </data>
+  <data name="Blog_Title" xml:space="preserve">
+    <value>Blog</value>
+  </data>
+  <data name="Blog_By" xml:space="preserve">
+    <value>Bởi</value>
+  </data>
+  <data name="Blog_Back" xml:space="preserve">
+    <value>Quay Lại Blog</value>
+  </data>
+  <data name="Driver_Title" xml:space="preserve">
+    <value>Trở Thành Tài Xế</value>
+  </data>
+  <data name="Driver_Name" xml:space="preserve">
+    <value>Họ và tên</value>
+  </data>
+  <data name="Driver_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Driver_Phone" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="Driver_License" xml:space="preserve">
+    <value>Số giấy phép lái xe</value>
+  </data>
+  <data name="Driver_VehicleType" xml:space="preserve">
+    <value>Loại xe mong muốn</value>
+  </data>
+  <data name="Driver_VehicleTypePlaceholder" xml:space="preserve">
+    <value>VD: Sedan hạng sang, SUV</value>
+  </data>
+  <data name="Driver_Experience" xml:space="preserve">
+    <value>Số năm kinh nghiệm lái xe</value>
+  </data>
+  <data name="Driver_Submit" xml:space="preserve">
+    <value>Gửi Đơn Ứng Tuyển</value>
+  </data>
+  <data name="Driver_SuccessMessage" xml:space="preserve">
+    <value>Cảm ơn bạn đã đăng ký làm tài xế! Chúng tôi sẽ liên hệ sớm.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Đã Xảy Ra Lỗi</value>
+  </data>
+  <data name="Error_Message" xml:space="preserve">
+    <value>Đã có lỗi xảy ra trong khi xử lý yêu cầu của bạn.</value>
+  </data>
+  <data name="Error_BackHome" xml:space="preserve">
+    <value>Về Trang Chủ</value>
+  </data>
+  <data name="Sidebar_Dashboard" xml:space="preserve">
+    <value>Bảng Điều Khiển</value>
+  </data>
+  <data name="Sidebar_Vehicles" xml:space="preserve">
+    <value>Quản Lý Xe</value>
+  </data>
+  <data name="Sidebar_Bookings" xml:space="preserve">
+    <value>Đơn Đặt Xe</value>
+  </data>
+  <data name="Sidebar_Promos" xml:space="preserve">
+    <value>Mã Giảm Giá</value>
+  </data>
+  <data name="Sidebar_Drivers" xml:space="preserve">
+    <value>Đơn Ứng Tuyển Tài Xế</value>
+  </data>
+  <data name="Sidebar_Blogs" xml:space="preserve">
+    <value>Blog (CMS)</value>
+  </data>
+  <data name="Sidebar_Accounts" xml:space="preserve">
+    <value>Tài Khoản</value>
+  </data>
+  <data name="Sidebar_BackToSite" xml:space="preserve">
+    <value>Quay Lại Trang Web</value>
+  </data>
+  <data name="Admin_Dashboard_Title" xml:space="preserve">
+    <value>Bảng Điều Khiển</value>
+  </data>
+  <data name="Admin_TotalVehicles" xml:space="preserve">
+    <value>Tổng số xe</value>
+  </data>
+  <data name="Admin_Available" xml:space="preserve">
+    <value>Đang trống</value>
+  </data>
+  <data name="Admin_TotalBookings" xml:space="preserve">
+    <value>Tổng đơn đặt xe</value>
+  </data>
+  <data name="Admin_PendingBookings" xml:space="preserve">
+    <value>Đơn chờ xử lý</value>
+  </data>
+  <data name="Admin_TotalRevenue" xml:space="preserve">
+    <value>Tổng doanh thu</value>
+  </data>
+  <data name="Admin_TotalCustomers" xml:space="preserve">
+    <value>Tổng khách hàng</value>
+  </data>
+  <data name="Admin_PendingDriverApps" xml:space="preserve">
+    <value>Đơn tài xế chờ duyệt</value>
+  </data>
+  <data name="Admin_RecentBookings" xml:space="preserve">
+    <value>Đơn Đặt Xe Gần Đây</value>
+  </data>
+  <data name="Table_Hash" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Table_Customer" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="Admin_Vehicles_Title" xml:space="preserve">
+    <value>Quản Lý Xe</value>
+  </data>
+  <data name="Admin_AddVehicle" xml:space="preserve">
+    <value>+ Thêm Xe</value>
+  </data>
+  <data name="Table_Image" xml:space="preserve">
+    <value>Hình ảnh</value>
+  </data>
+  <data name="Table_Name" xml:space="preserve">
+    <value>Tên xe</value>
+  </data>
+  <data name="Table_Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Table_PricePerDay" xml:space="preserve">
+    <value>Giá / ngày</value>
+  </data>
+  <data name="VehicleForm_AddTitle" xml:space="preserve">
+    <value>Thêm Xe</value>
+  </data>
+  <data name="VehicleForm_EditTitle" xml:space="preserve">
+    <value>Sửa Xe</value>
+  </data>
+  <data name="VehicleForm_Brand" xml:space="preserve">
+    <value>Hãng xe</value>
+  </data>
+  <data name="VehicleForm_Model" xml:space="preserve">
+    <value>Dòng xe</value>
+  </data>
+  <data name="VehicleForm_Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="VehicleForm_PricePerDay" xml:space="preserve">
+    <value>Giá / ngày ($)</value>
+  </data>
+  <data name="VehicleForm_Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="VehicleForm_StatusAvailable" xml:space="preserve">
+    <value>Còn trống</value>
+  </data>
+  <data name="VehicleForm_StatusBooked" xml:space="preserve">
+    <value>Đã được đặt</value>
+  </data>
+  <data name="VehicleForm_StatusMaintenance" xml:space="preserve">
+    <value>Đang bảo dưỡng</value>
+  </data>
+  <data name="VehicleForm_Transmission" xml:space="preserve">
+    <value>Hộp số</value>
+  </data>
+  <data name="VehicleForm_FuelType" xml:space="preserve">
+    <value>Loại nhiên liệu</value>
+  </data>
+  <data name="VehicleForm_Seats" xml:space="preserve">
+    <value>Số chỗ</value>
+  </data>
+  <data name="VehicleForm_MainImage" xml:space="preserve">
+    <value>URL hình ảnh chính</value>
+  </data>
+  <data name="VehicleForm_Engine" xml:space="preserve">
+    <value>Động cơ</value>
+  </data>
+  <data name="VehicleForm_Acceleration" xml:space="preserve">
+    <value>Tăng tốc</value>
+  </data>
+  <data name="VehicleForm_TopSpeed" xml:space="preserve">
+    <value>Tốc độ tối đa</value>
+  </data>
+  <data name="VehicleForm_Horsepower" xml:space="preserve">
+    <value>Mã lực</value>
+  </data>
+  <data name="VehicleForm_Features" xml:space="preserve">
+    <value>Tính năng (mỗi dòng một tính năng)</value>
+  </data>
+  <data name="VehicleForm_AvailableCheckbox" xml:space="preserve">
+    <value>Cho phép đặt xe</value>
+  </data>
+  <data name="VehicleForm_SaveButton" xml:space="preserve">
+    <value>Lưu Thông Tin Xe</value>
+  </data>
+  <data name="VehicleForm_MaintenanceLog" xml:space="preserve">
+    <value>Nhật Ký Bảo Dưỡng</value>
+  </data>
+  <data name="VehicleForm_LogType" xml:space="preserve">
+    <value>Loại (VD: Thay nhớt)</value>
+  </data>
+  <data name="VehicleForm_LogCost" xml:space="preserve">
+    <value>Chi phí</value>
+  </data>
+  <data name="VehicleForm_LogDescription" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="VehicleForm_AddLog" xml:space="preserve">
+    <value>Thêm Nhật Ký</value>
+  </data>
+  <data name="Admin_Bookings_Title" xml:space="preserve">
+    <value>Quản Lý Đơn Đặt Xe</value>
+  </data>
+  <data name="Table_Dates" xml:space="preserve">
+    <value>Ngày thuê</value>
+  </data>
+  <data name="Admin_Promos_Title" xml:space="preserve">
+    <value>Mã Giảm Giá</value>
+  </data>
+  <data name="Admin_AddPromo" xml:space="preserve">
+    <value>+ Thêm Mã Giảm Giá</value>
+  </data>
+  <data name="Table_Code" xml:space="preserve">
+    <value>Mã</value>
+  </data>
+  <data name="Table_Type" xml:space="preserve">
+    <value>Loại</value>
+  </data>
+  <data name="Table_Value" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="Table_Expiry" xml:space="preserve">
+    <value>Hạn dùng</value>
+  </data>
+  <data name="Table_Uses" xml:space="preserve">
+    <value>Lượt dùng</value>
+  </data>
+  <data name="Table_MinOrder" xml:space="preserve">
+    <value>Đơn tối thiểu</value>
+  </data>
+  <data name="PromoForm_AddTitle" xml:space="preserve">
+    <value>Thêm Mã Giảm Giá</value>
+  </data>
+  <data name="PromoForm_EditTitle" xml:space="preserve">
+    <value>Sửa Mã Giảm Giá</value>
+  </data>
+  <data name="PromoForm_Code" xml:space="preserve">
+    <value>Mã</value>
+  </data>
+  <data name="PromoForm_DiscountType" xml:space="preserve">
+    <value>Loại giảm giá</value>
+  </data>
+  <data name="PromoForm_TypePercentage" xml:space="preserve">
+    <value>Phần trăm</value>
+  </data>
+  <data name="PromoForm_TypeFixed" xml:space="preserve">
+    <value>Số tiền cố định</value>
+  </data>
+  <data name="PromoForm_DiscountValue" xml:space="preserve">
+    <value>Giá trị giảm</value>
+  </data>
+  <data name="PromoForm_ExpiryDate" xml:space="preserve">
+    <value>Ngày hết hạn</value>
+  </data>
+  <data name="PromoForm_MaxUses" xml:space="preserve">
+    <value>Số lượt dùng tối đa</value>
+  </data>
+  <data name="PromoForm_MinOrderAmount" xml:space="preserve">
+    <value>Đơn hàng tối thiểu ($)</value>
+  </data>
+  <data name="PromoForm_Description" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="PromoForm_FlashSale" xml:space="preserve">
+    <value>Flash Sale</value>
+  </data>
+  <data name="PromoForm_SaveButton" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Admin_Drivers_Title" xml:space="preserve">
+    <value>Đơn Ứng Tuyển Tài Xế</value>
+  </data>
+  <data name="Table_Contact" xml:space="preserve">
+    <value>Liên hệ</value>
+  </data>
+  <data name="Table_LicenseNo" xml:space="preserve">
+    <value>Số GPLX</value>
+  </data>
+  <data name="Table_VehicleType" xml:space="preserve">
+    <value>Loại xe</value>
+  </data>
+  <data name="Table_Experience" xml:space="preserve">
+    <value>Kinh nghiệm</value>
+  </data>
+  <data name="Common_Years" xml:space="preserve">
+    <value>năm</value>
+  </data>
+  <data name="Admin_Blogs_Title" xml:space="preserve">
+    <value>Quản Lý Bài Viết</value>
+  </data>
+  <data name="Admin_AddPost" xml:space="preserve">
+    <value>+ Thêm Bài Viết</value>
+  </data>
+  <data name="Table_Title" xml:space="preserve">
+    <value>Tiêu đề</value>
+  </data>
+  <data name="Table_Author" xml:space="preserve">
+    <value>Tác giả</value>
+  </data>
+  <data name="Table_Date" xml:space="preserve">
+    <value>Ngày đăng</value>
+  </data>
+  <data name="BlogForm_AddTitle" xml:space="preserve">
+    <value>Thêm Bài Viết</value>
+  </data>
+  <data name="BlogForm_EditTitle" xml:space="preserve">
+    <value>Sửa Bài Viết</value>
+  </data>
+  <data name="BlogForm_TitleLabel" xml:space="preserve">
+    <value>Tiêu đề</value>
+  </data>
+  <data name="BlogForm_Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="BlogForm_Author" xml:space="preserve">
+    <value>Tác giả</value>
+  </data>
+  <data name="BlogForm_ImageUrl" xml:space="preserve">
+    <value>URL hình ảnh</value>
+  </data>
+  <data name="BlogForm_Summary" xml:space="preserve">
+    <value>Tóm tắt</value>
+  </data>
+  <data name="BlogForm_Content" xml:space="preserve">
+    <value>Nội dung</value>
+  </data>
+  <data name="BlogForm_SaveButton" xml:space="preserve">
+    <value>Lưu Bài Viết</value>
+  </data>
+  <data name="Admin_Accounts_Title" xml:space="preserve">
+    <value>Tài Khoản Người Dùng</value>
+  </data>
+  <data name="Table_NameCol" xml:space="preserve">
+    <value>Họ tên</value>
+  </data>
+  <data name="Table_EmailCol" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Table_PhoneCol" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="Table_Role" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="Table_Loyalty" xml:space="preserve">
+    <value>Điểm tích lũy</value>
+  </data>
+  <data name="Table_Joined" xml:space="preserve">
+    <value>Ngày tham gia</value>
+  </data>
+  <data name="Promo_Expired" xml:space="preserve">
+    <value>Mã giảm giá đã hết hạn sử dụng.</value>
+  </data>
+  <data name="Promo_MaxUsesReached" xml:space="preserve">
+    <value>Mã giảm giá đã đạt số lần sử dụng tối đa.</value>
+  </data>
+  <data name="Promo_MinOrderNotMet" xml:space="preserve">
+    <value>Đơn hàng tối thiểu để áp dụng mã này là</value>
+  </data>
+  <data name="Promo_AppliedSuccess" xml:space="preserve">
+    <value>Áp dụng thành công:</value>
+  </data>
+</root>

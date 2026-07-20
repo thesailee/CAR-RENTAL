@@ -5,13 +5,13 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>Promo Codes</h1>
-    <a class="btn btn-warning text-dark" asp-controller="Admin" asp-action="PromoCreate">+ Add Promo Code</a>
+    <h1>Mã Giảm Giá</h1>
+    <a class="btn btn-warning text-dark" asp-controller="Admin" asp-action="PromoCreate">+ Thêm Mã Giảm Giá</a>
 </div>
 
 <div class="table-responsive">
     <table class="table align-middle">
-        <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Expiry</th><th>Uses</th><th>Min Order</th><th></th></tr></thead>
+        <thead><tr><th>Mã</th><th>Loại</th><th>Giá trị</th><th>Hạn dùng</th><th>Lượt dùng</th><th>Đơn tối thiểu</th><th></th></tr></thead>
         <tbody>
             @foreach (var p in Model)
             {
@@ -23,9 +23,9 @@
                     <td>@p.UsedCount / @p.MaxUses</td>
                     <td>$@p.MinOrderAmount</td>
                     <td>
-                        <a class="btn btn-sm btn-outline-light" asp-controller="Admin" asp-action="PromoEdit" asp-route-id="@p.Id">Edit</a>
-                        <form asp-controller="Admin" asp-action="PromoDelete" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this promo code?');">
-                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        <a class="btn btn-sm btn-outline-light" asp-controller="Admin" asp-action="PromoEdit" asp-route-id="@p.Id">Sửa</a>
+                        <form asp-controller="Admin" asp-action="PromoDelete" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa mã giảm giá này?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button>
                         </form>
                     </td>
                 </tr>

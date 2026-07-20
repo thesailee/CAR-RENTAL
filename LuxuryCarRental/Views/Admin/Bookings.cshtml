@@ -4,11 +4,11 @@
     Layout = "_AdminLayout";
 }
 
-<h1 class="mb-4">Bookings</h1>
+<h1 class="mb-4">Quản Lý Đơn Đặt Xe</h1>
 
 <div class="table-responsive">
     <table class="table align-middle">
-        <thead><tr><th>#</th><th>Customer</th><th>Vehicle</th><th>Dates</th><th>Total</th><th>Status</th><th>Payment</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Khách hàng</th><th>Xe</th><th>Ngày thuê</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thanh toán</th></tr></thead>
         <tbody>
             @foreach (var b in Model)
             {
@@ -26,7 +26,7 @@
                                     <option value="@s" selected="@(s == b.Status)">@s</option>
                                 }
                             </select>
-                            <button class="btn btn-sm btn-outline-warning" type="submit">Update</button>
+                            <button class="btn btn-sm btn-outline-warning" type="submit">Cập nhật</button>
                         </form>
                     </td>
                     <td>
@@ -37,7 +37,7 @@
                                     <option value="@s" selected="@(s == b.PaymentStatus)">@s</option>
                                 }
                             </select>
-                            <button class="btn btn-sm btn-outline-info" type="submit">Update</button>
+                            <button class="btn btn-sm btn-outline-info" type="submit">Cập nhật</button>
                         </form>
                     </td>
                 </tr>

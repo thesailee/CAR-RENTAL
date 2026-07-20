@@ -5,12 +5,12 @@
 
 <div class="container py-5">
     <div class="card p-4 mx-auto" style="max-width:600px;">
-        <h1 class="mb-4 text-center">Become a Driver</h1>
+        <h1 class="mb-4 text-center">Trở Thành Tài Xế</h1>
         <form asp-controller="Driver" asp-action="Apply" method="post">
             @Html.AntiForgeryToken()
             <div asp-validation-summary="All" class="text-danger"></div>
             <div class="mb-3">
-                <label class="form-label">Full Name</label>
+                <label class="form-label">Họ và tên</label>
                 <input asp-for="Name" class="form-control" />
             </div>
             <div class="mb-3">
@@ -18,22 +18,22 @@
                 <input asp-for="Email" class="form-control" />
             </div>
             <div class="mb-3">
-                <label class="form-label">Phone</label>
+                <label class="form-label">Số điện thoại</label>
                 <input asp-for="Phone" class="form-control" />
             </div>
             <div class="mb-3">
-                <label class="form-label">Driver's License Number</label>
+                <label class="form-label">Số giấy phép lái xe</label>
                 <input asp-for="LicenseNumber" class="form-control" />
             </div>
             <div class="mb-3">
-                <label class="form-label">Preferred Vehicle Type</label>
-                <input asp-for="VehicleType" class="form-control" placeholder="e.g. Luxury Sedan, SUV" />
+                <label class="form-label">Loại xe mong muốn</label>
+                <input asp-for="VehicleType" class="form-control" placeholder="VD: Sedan hạng sang, SUV" />
             </div>
             <div class="mb-3">
-                <label class="form-label">Years of Driving Experience</label>
+                <label class="form-label">Số năm kinh nghiệm lái xe</label>
                 <input asp-for="Experience" type="number" class="form-control" />
             </div>
-            <button type="submit" class="btn btn-warning text-dark w-100">Submit Application</button>
+            <button type="submit" class="btn btn-warning text-dark w-100">Gửi Đơn Ứng Tuyển</button>
         </form>
     </div>
 </div>

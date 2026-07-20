@@ -24,7 +24,7 @@ namespace LuxuryCarRental.Controllers
             if (!ModelState.IsValid) return View(model);
 
             await _driverService.SubmitApplicationAsync(model);
-            TempData["SuccessMessage"] = "Cam on ban da dang ky lam tai xe! Chung toi se lien he som.";
+            TempData["SuccessMessage"] = "Cảm ơn bạn đã đăng ký làm tài xế! Chúng tôi sẽ liên hệ sớm.";
             return RedirectToAction("Apply");
         }
     }

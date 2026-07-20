@@ -4,21 +4,21 @@
     Layout = "_AdminLayout";
 }
 
-<h1 class="mb-4">Dashboard</h1>
+<h1 class="mb-4">Bảng Điều Khiển</h1>
 <div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Total Vehicles</div><div class="fs-3 fw-bold">@Model.TotalVehicles</div></div></div>
-    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Available</div><div class="fs-3 fw-bold text-success">@Model.AvailableVehicles</div></div></div>
-    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Total Bookings</div><div class="fs-3 fw-bold">@Model.TotalBookings</div></div></div>
-    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Pending Bookings</div><div class="fs-3 fw-bold text-warning">@Model.PendingBookings</div></div></div>
-    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Total Revenue</div><div class="fs-3 fw-bold text-warning">$@Model.TotalRevenue</div></div></div>
-    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Total Customers</div><div class="fs-3 fw-bold">@Model.TotalCustomers</div></div></div>
-    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Pending Driver Apps</div><div class="fs-3 fw-bold">@Model.PendingDriverApplications</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Tổng số xe</div><div class="fs-3 fw-bold">@Model.TotalVehicles</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Đang trống</div><div class="fs-3 fw-bold text-success">@Model.AvailableVehicles</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Tổng đơn đặt xe</div><div class="fs-3 fw-bold">@Model.TotalBookings</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Đơn chờ xử lý</div><div class="fs-3 fw-bold text-warning">@Model.PendingBookings</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Tổng doanh thu</div><div class="fs-3 fw-bold text-warning">$@Model.TotalRevenue</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Tổng khách hàng</div><div class="fs-3 fw-bold">@Model.TotalCustomers</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-secondary small">Đơn tài xế chờ duyệt</div><div class="fs-3 fw-bold">@Model.PendingDriverApplications</div></div></div>
 </div>
 
-<h4>Recent Bookings</h4>
+<h4>Đơn Đặt Xe Gần Đây</h4>
 <div class="table-responsive">
     <table class="table">
-        <thead><tr><th>#</th><th>Customer</th><th>Vehicle</th><th>Total</th><th>Status</th></tr></thead>
+        <thead><tr><th>#</th><th>Khách hàng</th><th>Xe</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
         <tbody>
             @foreach (var b in Model.RecentBookings)
             {

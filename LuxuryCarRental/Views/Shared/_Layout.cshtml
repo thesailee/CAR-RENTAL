@@ -19,32 +19,32 @@
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Fleet" asp-action="Index">Fleet</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Fleet" asp-action="Index">Đội xe</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Services">Dịch vụ</a></li>
                     <li class="nav-item"><a class="nav-link" asp-controller="Blog" asp-action="Index">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Driver" asp-action="Apply">Become Driver</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Driver" asp-action="Apply">Trở thành tài xế</a></li>
                     @if (Context.Session.GetInt32("UserAccountId") != null)
                     {
-                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Profile">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Profile">Hồ sơ</a></li>
                     }
                     @if (Context.Session.GetString("UserRole") == "Admin")
                     {
-                        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index">Admin</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index">Quản trị</a></li>
                     }
                 </ul>
-                <ul class="navbar-nav">
+                <ul class="navbar-nav align-items-lg-center">
                     @if (Context.Session.GetInt32("UserAccountId") == null)
                     {
-                        <li class="nav-item"><a class="btn btn-outline-warning me-2" asp-controller="Account" asp-action="Login">Login</a></li>
-                        <li class="nav-item"><a class="btn btn-warning text-dark" asp-controller="Account" asp-action="Register">Register</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-warning me-2" asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                        <li class="nav-item"><a class="btn btn-warning text-dark" asp-controller="Account" asp-action="Register">Đăng ký</a></li>
                     }
                     else
                     {
                         <li class="nav-item d-flex align-items-center">
-                            <span class="text-light me-3">Hi, @Context.Session.GetString("UserFullName")</span>
+                            <span class="text-light me-3">Xin chào, @Context.Session.GetString("UserFullName")</span>
                             <form asp-controller="Account" asp-action="Logout" method="post">
-                                <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+                                <button class="btn btn-outline-light btn-sm" type="submit">Đăng xuất</button>
                             </form>
                         </li>
                     }
@@ -65,7 +65,7 @@
     <footer class="bg-dark text-light py-4 mt-5">
         <div class="container text-center">
             <p class="mb-1 fw-bold">LuxuryCar Rental Booking Engine</p>
-            <p class="mb-0 small text-secondary">&copy; @DateTime.Now.Year - ASP.NET Core MVC (.NET 8) student project. Converted from a React + TypeScript + Vite prototype.</p>
+            <p class="mb-0 small text-secondary">&copy; @DateTime.Now.Year - Dự án sinh viên ASP.NET Core MVC (.NET 8). Chuyển đổi từ nguyên mẫu React + TypeScript + Vite.</p>
         </div>
     </footer>
 

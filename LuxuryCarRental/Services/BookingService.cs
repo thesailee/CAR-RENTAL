@@ -92,15 +92,15 @@ namespace LuxuryCarRental.Services
         private static (bool valid, string message) ValidatePromo(PromoCode promo, decimal subtotal)
         {
             if (DateTime.UtcNow.Date > promo.ExpiryDate.Date)
-                return (false, "Ma giam gia da qua han su dung.");
+                return (false, "Mã giảm giá đã hết hạn sử dụng.");
 
             if (promo.UsedCount >= promo.MaxUses)
-                return (false, "Ma giam gia da dat so lan su dung toi da.");
+                return (false, "Mã giảm giá đã đạt số lần sử dụng tối đa.");
 
             if (subtotal < promo.MinOrderAmount)
-                return (false, $"Don hang toi thieu de ap dung ma nay la ${promo.MinOrderAmount}.");
+                return (false, $"Đơn hàng tối thiểu để áp dụng mã này là ${promo.MinOrderAmount}.");
 
-            return (true, $"Ap dung thanh cong: {promo.Description}");
+            return (true, $"Áp dụng thành công: {promo.Description}");
         }
 
         public async Task<PromoCode?> ValidatePromoAsync(string code, decimal subtotal) =>
